@@ -5,15 +5,15 @@ resource "aws_bedrockagentcore_memory" "chat" {
 }
 
 resource "aws_bedrockagentcore_memory_strategy" "session_summary" {
-  memory_id  = aws_bedrockagentcore_memory.chat.id
-  name       = "SessionSummary"
-  type       = "SUMMARIZATION"
-  namespaces = ["/summaries/{actorId}/{sessionId}"]
+  memory_id           = aws_bedrockagentcore_memory.chat.id
+  name                = "SessionSummary"
+  type                = "SUMMARIZATION"
+  namespace_templates = ["/summaries/{actorId}/{sessionId}"]
 }
 
 resource "aws_bedrockagentcore_memory_strategy" "user_preferences" {
-  memory_id  = aws_bedrockagentcore_memory.chat.id
-  name       = "UserPreferences"
-  type       = "USER_PREFERENCE"
-  namespaces = ["/preferences/{actorId}"]
+  memory_id           = aws_bedrockagentcore_memory.chat.id
+  name                = "UserPreferences"
+  type                = "USER_PREFERENCE"
+  namespace_templates = ["/preferences/{actorId}"]
 }
